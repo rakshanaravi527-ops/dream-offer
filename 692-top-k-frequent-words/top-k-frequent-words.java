@@ -1,36 +1,35 @@
+
 import java.util.*;
 
 class Solution {
     public List<String> topKFrequent(String[] words, int k) {
 
-        HashMap<String, Integer> map = new HashMap<>();
+        // Count frequency of each word
+        Map<String, Integer> map = new HashMap<>();
 
         for (String word : words) {
             map.put(word, map.getOrDefault(word, 0) + 1);
         }
 
+        // Create Max Heap with custom comparator
         PriorityQueue<String> pq = new PriorityQueue<>((a, b) -> {
+
             if (map.get(a).equals(map.get(b))) {
-                return b.compareTo(a);
+                return a.compareTo(b);
             }
-            return map.get(a) - map.get(b);
+
+            return map.get(b) - map.get(a);
         });
 
-        for (String word : map.keySet()) {
-            pq.offer(word);
+        // Add unique words to heap
+        pq.addAll(map.keySet());
 
-            if (pq.size() > k) {
-                pq.poll();
-            }
-        }
-
+        // Get top k frequent words
         List<String> result = new ArrayList<>();
 
-        while (!pq.isEmpty()) {
+        for (int i = 0; i < k; i++) {
             result.add(pq.poll());
         }
-
-        Collections.reverse(result);
 
         return result;
     }
