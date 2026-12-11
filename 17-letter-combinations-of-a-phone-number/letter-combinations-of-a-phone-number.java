@@ -1,42 +1,30 @@
 import java.util.*;
 
 class Solution {
+    private static final String[] KEYPAD = {
+        "", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"
+    };
+
     public List<String> letterCombinations(String digits) {
         List<String> result = new ArrayList<>();
-
-        if (digits.length() == 0) {
+        if (digits == null || digits.isEmpty()) {
             return result;
         }
-
-        String[] mapping = {
-            "",     "",     "abc",  "def",
-            "ghi",  "jkl",  "mno",  "pqrs",
-            "tuv",  "wxyz"
-        };
-
-        backtrack(digits, 0, "", result, mapping);
-
+        backtrack(digits, 0, new StringBuilder(), result);
         return result;
     }
 
-    private void backtrack(String digits, int index, String current,
-                           List<String> result, String[] mapping) {
-
-        if (index == digits.length()) {
-            result.add(current);
+    private void backtrack(String digits, int idx, StringBuilder current, List<String> result) {
+        if (idx == digits.length()) {
+            result.add(current.toString());
             return;
         }
 
-        String letters = mapping[digits.charAt(index) - '0'];
-
-        for (char ch : letters.toCharArray()) {
-            backtrack(
-                digits,
-                index + 1,
-                current + ch,
-                result,
-                mapping
-            );
+        String letters = KEYPAD[digits.charAt(idx) - '0'];
+        for (int i = 0; i < letters.length(); i++) {
+            current.append(letters.charAt(i));
+            backtrack(digits, idx + 1, current, result);
+            current.deleteCharAt(current.length() - 1);
         }
     }
 }
